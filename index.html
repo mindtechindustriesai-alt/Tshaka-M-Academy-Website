@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tshaka M Academy · Quantum Education</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #00B4D8;
+            --primary-dark: #0096C7;
+            --secondary: #00F5D4;
+            --quantum: #8A2BE2;
+            --quantum-glow: rgba(138,43,226,0.4);
+            --gold: #FFD700;
+            --dark-bg: #05080F;
+            --dark-card: #0A0F1A;
+            --glass-border: rgba(0,180,216,0.25);
+            --text-primary: #E8EDF5;
+            --text-secondary: #8A99B0;
+            --font-exo: 'Exo 2', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+        
+        body { font-family: var(--font-exo); background: var(--dark-bg); color: var(--text-primary); min-height: 100vh; overflow-x: hidden; }
+        #particles-js { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; position: relative; z-index: 1; }
+        
+        /* ===== GLASSMORPHISM ===== */
+        .glass-card {
+            background: rgba(15, 25, 45, 0.45);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            padding: 30px;
+        }
+        .glass-card:hover { border-color: var(--primary); transform: translateY(-3px); }
+        .glass-card.gold-glow { border-color: var(--gold); box-shadow: 0 0 30px rgba(255,215,0,0.3); }
+        .glass-card.quantum-glow { border-color: var(--quantum); box-shadow: 0 0 30px var(--quantum-glow); }
+        
+        @keyframes glassPulse {
+            0% { border-color: rgba(0,180,216,0.3); box-shadow: 0 0 0 0 rgba(0,180,216,0.1); }
+            50% { border-color: rgba(138,43,226,0.6); box-shadow: 0 0 30px 5px var(--quantum-glow); }
+            100% { border-color: rgba(0,180,216,0.3); box-shadow: 0 0 0 0 rgba(0,180,216,0.1); }
+        }
+        
+        /* ===== HEADER ===== */
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; flex-wrap: wrap; gap: 20px; border-bottom: 1px solid var(--glass-border); margin-bottom: 40px; }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .header-logo { height: 60px; filter: drop-shadow(0 0 20px var(--gold)); }
+        .brand-text h1 { font-size: 1.8rem; font-weight: 800; background: linear-gradient(135deg, var(--gold), var(--primary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .brand-text p { font-size: 0.7rem; color: var(--text-secondary); letter-spacing: 3px; font-family: var(--font-mono); }
+        .nav-links { display: flex; gap: 25px; align-items: center; flex-wrap: wrap; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.85rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-nav { background: linear-gradient(135deg, var(--quantum), var(--primary)); border: none; padding: 10px 24px; border-radius: 60px; color: white; font-weight: 600; cursor: pointer; transition: 0.3s; text-decoration: none; }
+        .btn-nav:hover { transform: translateY(-2px); box-shadow: 0 8px 25px var(--quantum-glow); }
+        
+        /* ===== HERO ===== */
+        .hero { text-align: center; padding: 40px 0 60px; }
+        .hero h1 { font-size: 3.5rem; font-weight: 900; line-height: 1.2; margin-bottom: 20px; }
+        .hero h1 span { background: linear-gradient(135deg, var(--gold), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hero p { font-size: 1.2rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto 30px; line-height: 1.8; }
+        .hero-badges { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .badge { background: rgba(0,180,216,0.1); border: 1px solid var(--glass-border); border-radius: 60px; padding: 8px 20px; font-size: 0.8rem; color: var(--secondary); }
+        
+        /* ===== SECTIONS ===== */
+        .section-title { font-size: 2.2rem; font-weight: 700; margin-bottom: 30px; text-align: center; }
+        .section-title span { background: linear-gradient(135deg, var(--gold), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 40px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 40px; }
+        
+        .feature-card { text-align: center; padding: 25px 20px; }
+        .feature-card i { font-size: 2.5rem; color: var(--gold); margin-bottom: 15px; }
+        .feature-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+        .feature-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+        
+        /* ===== PHOTO CLICKABLE ===== */
+        .photo-section { text-align: center; padding: 20px 0; }
+        .photo-frame { 
+            width: 280px; 
+            height: 280px; 
+            border-radius: 50%; 
+            margin: 0 auto 20px;
+            border: 3px solid var(--gold);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 40px rgba(255,215,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dark-card);
+        }
+        .photo-frame:hover { transform: scale(1.05); box-shadow: 0 0 60px rgba(255,215,0,0.4); }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+        .photo-frame .placeholder { font-size: 5rem; color: var(--text-secondary); opacity: 0.5; }
+        .photo-caption { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-mono); }
+        .photo-caption i { color: var(--gold); }
+        
+        /* ===== MISSION ===== */
+        .mission-text { font-size: 1.1rem; line-height: 1.9; color: var(--text-secondary); }
+        .mission-text strong { color: var(--gold); }
+        .mission-text .highlight { color: var(--secondary); }
+        
+        /* ===== BUTTONS ===== */
+        .btn-primary { background: linear-gradient(135deg, var(--quantum), var(--primary)); border: none; padding: 14px 36px; border-radius: 60px; color: white; font-weight: 700; cursor: pointer; transition: 0.3s; text-decoration: none; display: inline-block; font-size: 1rem; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px var(--quantum-glow); }
+        .btn-gold { background: linear-gradient(135deg, var(--gold), #FFC400); color: #000; }
+        .btn-gold:hover { box-shadow: 0 10px 30px rgba(255,215,0,0.4); }
+        
+        /* ===== QUANTUM METRICS ===== */
+        .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .metric-card { text-align: center; padding: 20px; }
+        .metric-value { font-size: 2.5rem; font-weight: 800; background: linear-gradient(135deg, var(--gold), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .metric-label { font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px; font-family: var(--font-mono); }
+        
+        /* ===== FOOTER ===== */
+        .footer { text-align: center; padding: 40px 0; border-top: 1px solid var(--glass-border); margin-top: 40px; }
+        .footer .copyright { font-size: 0.75rem; color: var(--text-secondary); }
+        .footer-links { display: flex; justify-content: center; gap: 25px; margin-top: 15px; flex-wrap: wrap; }
+        .footer-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; transition: 0.3s; }
+        .footer-links a:hover { color: var(--primary); }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .grid-4 { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+            .header { flex-direction: column; text-align: center; }
+            .nav-links { justify-content: center; }
+            .metric-grid { grid-template-columns: repeat(2, 1fr); }
+            .photo-frame { width: 200px; height: 200px; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 15px; }
+            .glass-card { padding: 20px; }
+            .hero h1 { font-size: 1.8rem; }
+            .section-title { font-size: 1.6rem; }
+        }
+        
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <!-- ===== HEADER ===== -->
+    <div class="container">
+        <header class="header">
+            <div class="logo-area">
+                <img src="https://i.postimg.cc/9XvJ6mQJ/logo-for-Tshaka-M-Academy-an-African-quant-0-removebg-preview.png" alt="Tshaka M Academy" class="header-logo" onerror="this.src='https://i.postimg.cc/KvmJMsTk/pelo-transparent-logo.png'">
+                <div class="brand-text">
+                    <h1>Tshaka M Academy</h1>
+                    <p>QUANTUM-POWERED · DECOLONIZED EDUCATION</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="#mission">Mission</a>
+                <a href="#features">Features</a>
+                <a href="#quantum">Quantum</a>
+                <a href="#manual">Manual</a>
+                <a href="https://tshaka-m-academy-frontend.onrender.com" target="_blank" class="btn-nav"><i class="fas fa-rocket"></i> Launch App</a>
+            </nav>
+        </header>
+        
+        <!-- ===== HERO ===== -->
+        <section class="hero">
+            <h1>Decolonizing Education<br><span>Through Quantum-Powered AI</span></h1>
+            <p>Africa's first intelligent learning ecosystem – where teachers are empowered, students are inspired, and education is liberated from colonial frameworks.</p>
+            <div class="hero-badges">
+                <span class="badge"><i class="fas fa-atom"></i> CHSH S=2.76</span>
+                <span class="badge"><i class="fas fa-microchip"></i> Khensani AI</span>
+                <span class="badge"><i class="fas fa-flag-africa"></i> Pan-African</span>
+                <span class="badge"><i class="fas fa-graduation-cap"></i> Grade 0 – University</span>
+            </div>
+            <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="https://tshaka-m-academy-frontend.onrender.com" target="_blank" class="btn-primary"><i class="fas fa-rocket"></i> Launch App</a>
+                <a href="#manual" class="btn-primary btn-gold"><i class="fas fa-file-pdf"></i> User Manual</a>
+            </div>
+        </section>
+        
+        <!-- ===== MISSION + PHOTO ===== -->
+        <section id="mission">
+            <div class="glass-card gold-glow">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+                    <div>
+                        <h2 class="section-title" style="text-align: left; font-size: 1.8rem;">Our <span>Mission</span></h2>
+                        <div class="mission-text">
+                            <p><strong>Tshaka M Academy</strong> is not just a product. It is a movement. It is the decolonization of African education through quantum-powered AI.</p>
+                            <br>
+                            <p>We are building Africa's first intelligent learning ecosystem – a platform where <span class="highlight">teachers are empowered</span>, <span class="highlight">students are inspired</span>, and education is liberated from colonial frameworks.</p>
+                            <br>
+                            <p>Built on the proprietary <strong>Khensani AI</strong> engine and verified by quantum entanglement <strong>(CHSH S=2.76, 98.4% correlation)</strong>, Tshaka M Academy represents a paradigm shift in how Africa educates its future generations.</p>
+                            <br>
+                            <p><span class="highlight">R10,000 per teacher</span> is not a price. It is an investment in the future of African education.</p>
+                            <br>
+                            <p style="font-style: italic; color: var(--gold);">"Build the legacy. Decolonize education. Empower the next generation."</p>
+                            <div style="margin-top: 20px; display: flex; gap: 15px; flex-wrap: wrap;">
+                                <a href="https://tshaka-m-academy-frontend.onrender.com" target="_blank" class="btn-primary"><i class="fas fa-rocket"></i> Launch App</a>
+                                <a href="#manual" class="btn-primary btn-gold"><i class="fas fa-file-pdf"></i> User Manual</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="photo-section">
+                        <div class="photo-frame" onclick="openPhotoModal()" title="Click to view full image">
+                            <img src="https://i.postimg.cc/9XvJ6mQJ/logo-for-Tshaka-M-Academy-an-African-quant-0-removebg-preview.png" alt="Tshaka M Academy Logo" onerror="this.innerHTML='<i class=\'fas fa-user-graduate placeholder\'></i>'">
+                        </div>
+                        <div class="photo-caption">
+                            <i class="fas fa-camera"></i> Click to view full logo · <i class="fas fa-flag-africa"></i> Pan-African Education
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <span class="badge"><i class="fas fa-quote-left"></i> "Education is the most powerful weapon"</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== QUANTUM METRICS ===== -->
+        <section id="quantum" style="margin-top: 40px;">
+            <div class="glass-card quantum-glow">
+                <h2 class="section-title"><span>⚛️ Quantum</span> Verification</h2>
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">2.76</div>
+                        <div class="metric-label">CHSH Score</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">98.4%</div>
+                        <div class="metric-label">Correlation</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">38%</div>
+                        <div class="metric-label">Violation above classical</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">✅</div>
+                        <div class="metric-label">Verified · Operational</div>
+                    </div>
+                </div>
+                <div style="text-align: center; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary); margin-top: 10px;">
+                    <strong>IBM Job ID:</strong> d55p3jgnsj9s73b32lj0 · <strong>Patent:</strong> 2026/05142
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== FEATURES ===== -->
+        <section id="features" style="margin-top: 40px;">
+            <h2 class="section-title">Built for <span>African Teachers</span></h2>
+            <div class="grid-3">
+                <div class="glass-card feature-card gold-glow">
+                    <i class="fas fa-robot"></i>
+                    <h3>Khensani AI</h3>
+                    <p>Africa's first quantum-powered AI tutor. Personalized learning support, real-time answers, and adaptive teaching.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Infinite Quiz Engine</h3>
+                    <p>Endless practice questions across Math, Science, History, and Coding. Reshuffles on completion for infinite learning.</p>
+                </div>
+                <div class="glass-card feature-card gold-glow">
+                    <i class="fas fa-chess-king"></i>
+                    <h3>Chess Arena</h3>
+                    <p>Play chess against AI with three difficulty levels. Develop strategic thinking and cognitive skills.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Child Location Map</h3>
+                    <p>Safe zones: School, Home, Park. Real-time location tracking for student safety.</p>
+                </div>
+                <div class="glass-card feature-card gold-glow">
+                    <i class="fas fa-upload"></i>
+                    <h3>Study Materials Upload</h3>
+                    <p>Upload PDF, DOCX, TXT, Images. AI extracts key concepts and generates quizzes.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp Integration</h3>
+                    <p>Parent ↔ Teacher, Teacher ↔ Student, Parent ↔ Parent. Seamless communication.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Safety & Security</h3>
+                    <p>Fall detection, emergency contacts, incognito mode for private study.</p>
+                </div>
+                <div class="glass-card feature-card gold-glow">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Decolonized Content</h3>
+                    <p>African scientists, African mathematicians, African history. Education that reflects African realities.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Teacher Analytics</h3>
+                    <p>Real-time student performance data, automated grading, and lesson plan suggestions.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== USER MANUAL ===== -->
+        <section id="manual" style="margin-top: 40px;">
+            <div class="glass-card gold-glow">
+                <h2 class="section-title"><span>📖 User</span> Manual</h2>
+                <p style="text-align: center; color: var(--text-secondary); max-width: 700px; margin: 0 auto 30px; line-height: 1.8;">
+                    The complete guide to Tshaka M Academy – covering login, AI chat, infinite quiz, chess, map, uploads, WhatsApp, safety, quantum verification, and settings.
+                </p>
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                        <a href="https://drive.google.com/file/d/1Z26tJxnoFX_-Un4SAbiYGo4p7ghj2kw_/view?usp=sharing" target="_blank" class="btn-primary" style="font-size: 1.1rem; padding: 16px 40px;">
+                            <i class="fas fa-file-pdf"></i> Download PDF Manual
+                        </a>
+                        <a href="https://tshaka-m-academy-frontend.onrender.com" target="_blank" class="btn-primary btn-gold" style="font-size: 1.1rem; padding: 16px 40px;">
+                            <i class="fas fa-rocket"></i> Launch App
+                        </a>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; width: 100%; margin-top: 10px;">
+                        <div style="background: rgba(0,0,0,0.3); border-radius: 16px; padding: 15px; text-align: center;">
+                            <i class="fas fa-robot" style="color: var(--gold); font-size: 1.5rem;"></i>
+                            <p style="font-size: 0.8rem; margin-top: 8px; color: var(--text-secondary);">AI Chat</p>
+                        </div>
+                        <div style="background: rgba(0,0,0,0.3); border-radius: 16px; padding: 15px; text-align: center;">
+                            <i class="fas fa-brain" style="color: var(--gold); font-size: 1.5rem;"></i>
+                            <p style="font-size: 0.8rem; margin-top: 8px; color: var(--text-secondary);">Infinite Quiz</p>
+                        </div>
+                        <div style="background: rgba(0,0,0,0.3); border-radius: 16px; padding: 15px; text-align: center;">
+                            <i class="fas fa-chess-king" style="color: var(--gold); font-size: 1.5rem;"></i>
+                            <p style="font-size: 0.8rem; margin-top: 8px; color: var(--text-secondary);">Chess</p>
+                        </div>
+                        <div style="background: rgba(0,0,0,0.3); border-radius: 16px; padding: 15px; text-align: center;">
+                            <i class="fas fa-map-marked-alt" style="color: var(--gold); font-size: 1.5rem;"></i>
+                            <p style="font-size: 0.8rem; margin-top: 8px; color: var(--text-secondary);">Location Map</p>
+                        </div>
+                        <div style="background: rgba(0,0,0,0.3); border-radius: 16px; padding: 15px; text-align: center;">
+                            <i class="fas fa-upload" style="color: var(--gold); font-size: 1.5rem;"></i>
+                            <p style="font-size: 0.8rem; margin-top: 8px; color: var(--text-secondary);">Upload & AI Analyze</p>
+                        </div>
+                        <div style="background: rgba(0,0,0,0.3); border-radius: 16px; padding: 15px; text-align: center;">
+                            <i class="fab fa-whatsapp" style="color: #25D366; font-size: 1.5rem;"></i>
+                            <p style="font-size: 0.8rem; margin-top: 8px; color: var(--text-secondary);">WhatsApp Groups</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== LINKS ===== -->
+        <section style="margin-top: 40px;">
+            <div class="glass-card">
+                <h2 class="section-title" style="font-size: 1.6rem;">Quick <span>Links</span></h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                    <a href="https://tshaka-m-academy-frontend.onrender.com" target="_blank" style="background: rgba(0,0,0,0.3); border-radius: 16px; padding: 20px; text-align: center; text-decoration: none; color: var(--text-primary); transition: 0.3s; border: 1px solid var(--glass-border);">
+                        <i class="fas fa-rocket" style="color: var(--gold); font-size: 2rem;"></i>
+                        <h3 style="margin-top: 10px;">Launch App</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">tshaka-m-academy-frontend.onrender.com</p>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1Z26tJxnoFX_-Un4SAbiYGo4p7ghj2kw_/view?usp=sharing" target="_blank" style="background: rgba(0,0,0,0.3); border-radius: 16px; padding: 20px; text-align: center; text-decoration: none; color: var(--text-primary); transition: 0.3s; border: 1px solid var(--glass-border);">
+                        <i class="fas fa-file-pdf" style="color: var(--secondary); font-size: 2rem;"></i>
+                        <h3 style="margin-top: 10px;">User Manual</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">Complete Guide PDF</p>
+                    </a>
+                    <a href="https://tshaka-m-academy-backend.onrender.com" target="_blank" style="background: rgba(0,0,0,0.3); border-radius: 16px; padding: 20px; text-align: center; text-decoration: none; color: var(--text-primary); transition: 0.3s; border: 1px solid var(--glass-border);">
+                        <i class="fas fa-server" style="color: var(--quantum); font-size: 2rem;"></i>
+                        <h3 style="margin-top: 10px;">Backend API</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">Quantum-powered backend</p>
+                    </a>
+                    <a href="#quantum" style="background: rgba(0,0,0,0.3); border-radius: 16px; padding: 20px; text-align: center; text-decoration: none; color: var(--text-primary); transition: 0.3s; border: 1px solid var(--glass-border);">
+                        <i class="fas fa-atom" style="color: var(--quantum-glow); font-size: 2rem;"></i>
+                        <h3 style="margin-top: 10px;">Quantum Verification</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">CHSH S=2.76</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== FOOTER ===== -->
+        <footer class="footer">
+            <div class="copyright">© 2026 Tshaka M Academy · Powered by MindTech Industries</div>
+            <div class="footer-links">
+                <a href="https://tshaka-m-academy-frontend.onrender.com" target="_blank">App</a>
+                <a href="https://drive.google.com/file/d/1Z26tJxnoFX_-Un4SAbiYGo4p7ghj2kw_/view?usp=sharing" target="_blank">Manual</a>
+                <a href="#mission">Mission</a>
+                <a href="#features">Features</a>
+                <a href="#quantum">Quantum</a>
+                <a href="https://mindtech.industriesai@gmail.com">Contact</a>
+            </div>
+            <div style="margin-top: 15px; font-size: 0.7rem; color: var(--text-secondary);">
+                <i class="fas fa-flag-africa"></i> Decolonizing Education · One Quantum Thought at a Time
+            </div>
+        </footer>
+    </div>
+    
+    <!-- ===== PHOTO MODAL ===== -->
+    <div id="photoModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 9999; align-items: center; justify-content: center; cursor: pointer;">
+        <div style="max-width: 80%; max-height: 80%;">
+            <img id="modalImage" src="https://i.postimg.cc/9XvJ6mQJ/logo-for-Tshaka-M-Academy-an-African-quant-0-removebg-preview.png" alt="Tshaka M Academy Logo" style="width: 100%; height: auto; max-height: 80vh; object-fit: contain; border-radius: 20px;">
+            <p style="text-align: center; color: var(--text-secondary); margin-top: 20px; font-family: var(--font-mono);">Click anywhere to close</p>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // ===== PARTICLES =====
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 55, density: { enable: true, value_area: 1000 } },
+                color: { value: ["#00B4D8", "#00F5D4", "#8A2BE2", "#FFD700"] },
+                shape: { type: "circle" },
+                opacity: { value: 0.25, random: true },
+                size: { value: 2.5, random: true },
+                line_linked: { enable: true, distance: 150, color: "#00B4D8", opacity: 0.08, width: 1 },
+                move: { enable: true, speed: 0.7, direction: "none", random: true }
+            },
+            interactivity: { events: { onhover: { enable: true, mode: "repulse" } } }
+        });
+        
+        // ===== PHOTO MODAL =====
+        function openPhotoModal() {
+            var modal = document.getElementById('photoModal');
+            modal.style.display = 'flex';
+        }
+        
+        document.getElementById('photoModal').addEventListener('click', function() {
+            this.style.display = 'none';
+        });
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('photoModal').style.display = 'none';
+            }
+        });
+        
+        console.log('🚀 Tshaka M Academy Website Loaded');
+        console.log('   📡 Frontend: https://tshaka-m-academy-frontend.onrender.com');
+        console.log('   📄 Manual: https://drive.google.com/file/d/1Z26tJxnoFX_-Un4SAbiYGo4p7ghj2kw_/view?usp=sharing');
+        console.log('   ⚛️ Quantum: CHSH S=2.76, 98.4% correlation');
+        console.log('   🏆 Mission: Decolonizing African Education');
+    </script>
+</body>
+</html>
